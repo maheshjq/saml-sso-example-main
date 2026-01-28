@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Processing SAML Response</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .loader {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f3f3f3;
+      border-radius: 50%;
+      border-top: 5px solid #3498db;
+      animation: spin 2s linear infinite;
+      margin-bottom: 20px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="loader"></div>
+    <h2>Redirecting to Service Provider...</h2>
+    <p>You are being redirected to the service after successful authentication.</p>
+    <p>If you are not redirected automatically, please click the button below.</p>
+    
+    <form id="samlResponseForm" method="post" action="<%= action %>">
+      <input type="hidden" name="SAMLResponse" value="<%= SAMLResponse %>">
+      <% if (RelayState) { %>
+        <input type="hidden" name="RelayState" value="<%= RelayState %>">
+      <% } %>
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+  
+  <script>
+    // Auto-submit the form
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('samlResponseForm').submit();
+    });
+  </script>
+</body>
+</html>

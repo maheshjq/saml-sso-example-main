@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SAML SSO Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #4285f4;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .user-info {
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SAML SSO Example</h1>
+    
+    <% if (user) { %>
+      <div class="user-info">
+        <h2>Welcome, <%= user.name %></h2>
+        <p>Email: <%= user.email %></p>
+        <p>SAML ID: <%= user.id %></p>
+        <a href="/profile" class="btn">View Profile</a>
+        <a href="/logout" class="btn" style="background-color: #ea4335;">Logout</a>
+      </div>
+    <% } else { %>
+      <p>You are not logged in. Click the button below to log in via SAML SSO.</p>
+      <a href="/login" class="btn">Login with SSO</a>
+    <% } %>
+    
+    <div style="margin-top: 30px;">
+      <h3>How This Works:</h3>
+      <ol>
+        <li>When you click "Login with SSO", the application redirects you to the Identity Provider.</li>
+        <li>After authentication at the IdP, you are redirected back with a SAML assertion.</li>
+        <li>The application verifies the assertion and creates a session.</li>
+      </ol>
+      <p>For service configuration: <a href="/metadata">/metadata</a> endpoint provides XML metadata.</p>
+    </div>
+  </div>
+</body>
+</html>
